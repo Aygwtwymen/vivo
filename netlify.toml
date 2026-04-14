@@ -1,0 +1,59 @@
+[build]
+# المجلد الذي سيتم نشر محتوياته
+publish = "dist"
+
+# أوامر البناء
+command = "npm run build"
+
+# مجلد الدوال الـ serverless
+functions = "netlify/functions"
+
+# متغيرات البيئة
+[build.environment]
+NODE_VERSION = "18.16.0"
+NPM_VERSION = "9.6.7"
+YARN_VERSION = "1.22.0"
+
+# إعادة التوجيه الذكية
+[[redirects]]
+from = "/api/*"
+to = "/.netlify/functions/:splat"
+status = 200
+
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200
+
+# رؤوس الأمان والـ CORS
+[[headers]]
+for = "/*"
+[headers.values]
+X-Content-Type-Options = "nosniff"
+X-Frame-Options = "SAMEORIGIN"
+X-XSS-Protection = "1; mode=block"
+Referrer-Policy = "no-referrer-when-downgrade"
+
+# رؤوس CORS للـ API
+[[headers]]
+for = "/.netlify/functions/*"
+[headers.values]
+Access-Control-Allow-Origin = "*"
+Access-Control-Allow-Methods = "GET, POST, PUT, DELETE, OPTIONS"
+Access-Control-Allow-Headers = "Content-Type, Authorization, X-API-Key"
+Access-Control-Max-Age = "86400"
+
+# تخزين مؤقت للملفات الثابتة
+[[headers]]
+for = "/_nuxt/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/assets/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+# تحديد حد زمني لوظائف الخادم
+[functions]
+node_bundler = "esbuild"
